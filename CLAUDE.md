@@ -54,7 +54,13 @@ read the architecture doc and fix the drift.
   the docs-coverage engine (`docs-warden.rb`), the fleet-health digest
   (`fleet-health.rb`), the front-matter date normalizer
   (`normalize-front-matter-dates.rb` — the grow tick's publish gate and the
-  fleet repair tool), the **news-layout migrator**
+  fleet repair tool), the **member link-graph builder** (`build-graph.rb` —
+  reads a member checkout's posts and body links in every style members use
+  and writes `assets/data/graph.json` (graph/v1: article/section nodes,
+  `links_to`/`in_section`/`related`/`see_also` edges, cited source domains,
+  and a link report of broken links, bare `/news/` links that skip the
+  baseurl, and orphans); deterministic, no model, byte-identical on rerun;
+  tests in `test/build_graph_test.rb`), the **news-layout migrator**
   (`migrate-to-news-structure.rb` — one-time conversion of a flat year repo to
   the theme's `news`/`section`/`article` layout: taxonomy categories become
   `/news/<slug>/` sections, topic files become posts, and post `tags` become
@@ -239,6 +245,11 @@ ruby scripts/sync-member-metadata.rb                        # dry-run member Git
 ruby scripts/sync-member-metadata.rb --apply                # push description/homepage/topics to members
 ruby scripts/generate-favicon.rb --repo <year-repo> --label <year> --dry-run
 ruby scripts/generate-favicon.rb --repo <year-repo> --label <year>   # mint favicon.ico + favicon.svg
+
+# Member link graph (graph/v1) — writes <member>/assets/data/graph.json
+ruby scripts/build-graph.rb --root <member-checkout> --roster "$(ruby -ryaml -e 'puts YAML.load_file("_data/lineage.yml")["members"].map { |m| m["name"] }.join(",")')"
+ruby scripts/build-graph.rb --root <member-checkout> --check   # exit 1 on broken internal links, writes nothing
+ruby test/build_graph_test.rb                                    # its tests (stdlib minitest)
 
 # Banner quality (ADR-0008) — needs zer0-image-generator >= 0.10 (--inspect)
 ruby scripts/audit-banners.rb --engine <path>/preview_generator.py              # baseline: lint + renders + 20-banner critic

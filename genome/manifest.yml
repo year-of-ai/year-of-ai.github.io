@@ -90,6 +90,8 @@ transplant:
   - ".github/instructions/docs-warden.instructions.md" # doc-warden contract — agnostic
   - "scripts/docs-warden.rb"                # doc-coverage engine — agnostic
   - "scripts/normalize-front-matter-dates.rb" # grow publish gate + member repair tool — agnostic
+  - "scripts/build-graph.rb"                # member link graph (graph/v1) + link report — agnostic (org/member from the member's _config.yml)
+  - "test/build_graph_test.rb"              # its minitest suite — agnostic (fixture names only)
   - "scripts/generate-preview-images.sh"    # 10-line locator that runs the preview engine on the hub's own pages — agnostic
   - "scripts/lib/banners.rb"                # ADR-0008: policy→engine flags, era palettes, banner/v1 telemetry stats — agnostic
   - "scripts/reillustrate.rb"               # ADR-0008 backfill planner/runner (worst banners first) — agnostic (org from cfg)
