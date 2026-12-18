@@ -125,6 +125,8 @@ template:
   - "templates/deploy/chat-proxy/wrangler.toml.template"
   - "Gemfile"                                # carries a year-of-ai reference
   - "docker-compose.yml"                     # carries a year-of-ai reference
+  - "fleet.manifest.yml"                     # AI-lane inventory (fleet/v1); names the hub repo
+  - "zer0.json"                              # zer0-CMS console config; names the hub repo
 
 # ---- override: templated copy of an otherwise-agnostic skeleton file --------
 override:

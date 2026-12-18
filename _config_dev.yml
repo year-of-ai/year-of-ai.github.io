@@ -105,6 +105,12 @@ exclude:
   # Maintainer/agent docs read on GitHub, not published as site pages.
   - ARCHITECTURE.md
   - CLAUDE.md
+  # fleet.manifest.yml is the AI-lane inventory (fleet/v1) — repo metadata, not
+  # a static file to copy into _site/.
+  - fleet.manifest.yml
+  # zer0.json is the zer0-CMS console config (content folders + types) — editor
+  # metadata, not a static file to copy into _site/.
+  - zer0.json
   - CHANGELOG.md
   # Orchestration source data (centralized seeds + bootstrap kit), not site content.
   - lineage/
