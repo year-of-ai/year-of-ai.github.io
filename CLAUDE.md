@@ -39,6 +39,10 @@ read the architecture doc and fix the drift.
   render against — keep it identical to `_config.yml`'s or you are validating a
   different theme than production serves.
 - `pages/` — all content collections + standalone pages (`home.md`, `hub.md`, …).
+- `zer0.json` + `fleet.manifest.yml` — the zer0-CMS console config (same shape
+  as ai-world-view's) and this repo's AI-lane inventory in the fleet/v1
+  vocabulary. Both are excluded from the build; keep the manifest's lanes and
+  switches in step with `.github/workflows/`.
 - `_data/` — data the theme reads (`navigation/`, `ui-text.yml`, `theme_skins.yml`,
   `theme_backgrounds.yml`, `authors.yml`, `landing.yml`, …) **plus** the hub:
   `hub.yml` (registry, source of truth) and the generated `hub_index.yml` +
