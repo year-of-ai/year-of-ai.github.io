@@ -87,13 +87,13 @@ jobs:
       # previously-reported gap shows as resolved.
       - name: Post / update PR comment (findings)
         if: github.event_name == 'pull_request' && steps.pause.outputs.skip != 'true' && steps.gate.outputs.findings != '0'
-        uses: marocchino/sticky-pull-request-comment@v2
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: docs-warden
           path: /tmp/docs-warden.md
       - name: Resolve the sticky comment (clean run)
         if: github.event_name == 'pull_request' && steps.pause.outputs.skip != 'true' && steps.gate.outputs.findings == '0'
-        uses: marocchino/sticky-pull-request-comment@v2
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: docs-warden
           only_update: true
